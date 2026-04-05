@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>🌷 only you, my sunshine 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 40%, #ffeef4, #ffd9e8);
+      font-family: 'Segoe UI', 'Quicksand', 'Poppins', system-ui, -apple-system, 'Comic Neue', cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      margin: 0;
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="27" viewBox="0 0 24 27"><path fill="%23ff4d7a" d="M12,2 C8,2 5,5 5,9 C5,14 12,21 12,21 C12,21 19,14 19,9 C19,5 16,2 12,2 Z" /><circle fill="white" cx="9" cy="8" r="1.8"/><circle fill="white" cx="15" cy="8" r="1.8"/></svg>') 12 5, auto;
+      position: relative;
+    }
+
+    .music-tip {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ffe2ed;
+      border-radius: 60px;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #b34160;
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      pointer-events: none;
+      font-family: monospace;
+    }
+
+    .game-container {
+      max-width: 760px;
+      width: 100%;
+      background: rgba(255, 250, 252, 0.96);
+      backdrop-filter: blur(6px);
+      border-radius: 80px 80px 100px 100px;
+      box-shadow: 0 35px 55px rgba(255, 80, 120, 0.35), 0 0 0 14px #fff7f9, 0 0 0 20px #ffb7cb;
+      padding: 28px 24px 45px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      background: linear-gradient(135deg, #db3a6b, #ff94b4, #ffb347);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .cute-emoji {
+      font-size: 3.4rem;
+      display: inline-block;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-10px); }
+    }
+
+    .panel { transition: 0.2s ease; }
+    .hidden-panel { display: none; }
+
+    .input-group { margin: 18px 0; }
+    .cute-input {
+      background: white;
+      border: 3px solid #ffb0c3;
+      border-radius: 60px;
+      padding: 14px 20px;
+      font-size: 1.2rem;
+      width: 85%;
+      text-align: center;
+      font-weight: 600;
+      font-family: monospace;
+      outline: none;
+      transition: 0.2s;
+    }
+    .cute-input:focus {
+      border-color: #ff6385;
+      box-shadow: 0 0 0 4px #ffd0dc;
+    }
+    .btn {
+      background: #ff8aa8;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: white;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 5px 0 #b23b58;
+      margin: 8px;
+    }
+    .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b23b58; }
+    .error-msg {
+      background: #ffe0e7;
+      border-radius: 40px;
+      padding: 8px 16px;
+      color: #c9184a;
+      font-size: 0.9rem;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .flower-stage {
+      background: #fffaf2;
+      border-radius: 70px;
+      margin: 20px 0;
+      padding: 15px;
+      box-shadow: inset 0 0 0 2px #fff3e6, 0 8px 20px rgba(0,0,0,0.05);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      background: #fffcf5;
+      border-radius: 60px;
+    }
+    .love-transform-text {
+      font-size: 1.8rem;
+      font-weight: bold;
+      text-align: center;
+      margin: 10px 0;
+      min-height: 85px;
+    }
+    .glow-text {
+      background: linear-gradient(120deg, #e8436e, #ff9eb5, #ffc107);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: fadeGlow 1.2s ease-out;
+    }
+    @keyframes fadeGlow {
+      0% { opacity: 0; transform: scale(0.9); letter-spacing: 8px; filter: blur(4px);}
+      100% { opacity: 1; transform: scale(1); letter-spacing: 2px; filter: blur(0);}
+    }
+
+    .question-card {
+      background: #fff2f8;
+      border-radius: 60px;
+      padding: 20px;
+      margin: 15px 0;
+      box-shadow: 0 10px 20px #ffd9e4;
+    }
+    .question-text {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #a12f4e;
+    }
+    .yesno-buttons { display: flex; gap: 20px; justify-content: center; margin: 20px 0; }
+    .yes-btn { background: #7ac76a; box-shadow: 0 5px 0 #3f7832; }
+    .no-btn { background: #ffaa88; box-shadow: 0 5px 0 #b45f3a; }
+    .tease-message {
+      background: #ffe2e9;
+      border-radius: 40px;
+      padding: 12px;
+      color: #bc4e6c;
+      font-weight: bold;
+    }
+    .final-treat {
+      background: #fff3e0;
+      border-radius: 50px;
+      padding: 25px;
+    }
+    .spicy-message {
+      background: #fff0dd;
+      border-radius: 55px;
+      padding: 22px;
+      margin-top: 20px;
+      border: 2px solid #ff809a;
+      box-shadow: 0 10px 20px rgba(255, 80, 100, 0.2);
+    }
+    .spicy-message p {
+      font-size: 1.2rem;
+      line-height: 1.5;
+      color: #ad3a5e;
+      font-weight: 500;
+    }
+    .cute-gallery span {
+      font-size: 3.8rem;
+      display: inline-block;
+      margin: 5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .cute-gallery span:hover { transform: scale(1.2); }
+    footer { margin-top: 18px; opacity: 0.7; font-size: 0.75rem; }
+    .heart-beat { animation: heartBeat 1.2s infinite; display: inline-block; }
+    @keyframes heartBeat { 0%,100%{ transform: scale(1);} 50%{ transform: scale(1.1);} }
+    .play-music-btn {
+      background: #ffaa88;
+      box-shadow: 0 5px 0 #b45f3a;
+      margin: 5px;
+      font-size: 0.9rem;
+      padding: 8px 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="music-tip">🎵 you are my sunshine 🌞 </div>
+<div class="game-container" id="appRoot">
+  <!-- IDENTITY PANEL: names + password -->
+  <div id="identityPanel" class="panel">
+    <div class="cute-emoji">💌🌷</div>
+    <h1>🌸 only you, my spicy sunshine 🌸</h1>
+    <div id="identityStage"></div>
+    <footer>✨ every petal knows your name ✨</footer>
+  </div>
+
+  <!-- MAIN FUN PANEL -->
+  <div id="mainPanel" class="panel hidden-panel">
+    <div class="flower-stage">
+      <canvas id="tulipCanvas" width="420" height="190" style="width:100%; height:auto; max-width:420px; aspect-ratio:420/190"></canvas>
+      <div id="loveAnimatedText" class="love-transform-text">🌷🌷🌷</div>
+    </div>
+    <div class="message-card" style="background:#fff0e7; border-radius:50px; padding:12px;">
+      <div class="love-text" id="loveMessageDisplay" style="font-size:1.3rem;">💗 my sunshine... 💗</div>
+    </div>
+    <div id="questionZone"></div>
+    <div id="finalSurprise" class="hidden-panel final-treat">
+      <h2>✨ YAY! you said YES to everything! ✨</h2>
+      <div class="cute-gallery">🐣🌸🍰🐻‍❄️🌈💖🍭🐱⭐</div>
+      <!-- VERY SPICY / NASTY LOVE MESSAGE -->
+      <div class="spicy-message" id="spicyLoveNote">
+        <p>💋 <strong>now listen, my gorgeous princess...</strong> 💋</p>
+        <p>I love you in ways that words would never dare explain. The way you smile? It makes me weak, but the way you <em>breathe</em> next to me? That's when I lose it completely. I want to kiss every inch of your soul . You drive me absolutely crazy. I think about you in the middle of the night and suddenly I'm wide awake, aching for your touch. You're my sweetest sin, my favorite obsession. Lemme caress you slowly, deeply, until we both see stars. 💦🔥</p>
+        <p>— your devoted, hungry man. forever yours. 🌙</p>
+        <p class="heart-beat">❤️‍🔥 i want you. so bad. ❤️‍🔥</p>
+      </div>
+      <button id="resetAdventureBtn" class="btn reset-btn">🔄 start over (keep our secret?) 🔄</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ========== CONFIG ==========
+  const NAME_STEPS = [
+    { field: "first", correct: "Joy", placeholder: "first name...", successMsg: "I knew my love! 🌸 you're my Joy" },
+    { field: "second", correct: "Njeri", placeholder: "second name...", successMsg: "huhh you mean... my Njeri 💖 makes my heart race" },
+    { field: "third", correct: "Wangui", placeholder: "third name...", successMsg: "Now for the last name, we shall replace it with mine 💘" }
+  ];
+  const PASSWORD_HINT = "our currently special/ideal day (DDMM)";
+  const ANNIVERSARY_PASS = "0111";   // CHANGE THIS TO YOUR SPECIAL DAY (DDMM)
+  const LOVE_MESSAGE = ` My Sunshine, every flower blooms brighter because of you. You are my today, my tomorrow, and every sweet dream in between. I love you more than tulips love the spring — and that's a lot, baby. 🌷`;
+
+  const QUESTIONS = [
+    { text: "🍬 Do you know you're the cutest + sexiest person in the galaxy? 🍬", teaseMsgs: ["🤭 Click YES because you KNOW it's true! 💕", "🙈 Even the stars agree! YES cutie!", "🥺 I'll wait forever... say YES!", "💞 *boop* click YES now!"] },
+    { text: "🐣 Will you let me give you a hundred kisses (and more) when I see you? 🐣", teaseMsgs: ["😘 But my kisses are magical! 👉 YES", "💗 meow~ click YES please?", "🦋 say YES!", "🎀 pretty please? press YES!"] },
+    { text: " Will you cuddle with me ... and maybe get a little nasty after? ", teaseMsgs: ["😤 illegal to say NO! press YES!", "💖 rainbow + spice! click YES!", "🐰 bunny eyes: YES please!", "✨ YES unlocks a super spicy hug!"] },
+    { text: "💖 Final one: Will you be my sweetheart — and my little bunny — forever? 💖", teaseMsgs: ["🥺 dramatic gasp! SAY YES!!", "💘 my heart melts... YES?", "⭐ no escape! press YES!", "🎈 keep bouncing until YES!"] }
+  ];
+
+  // state
+  let currentNameStep = 0;
+  let currentQuestionIndex = 0;
+  let finalRevealed = false;
+  let flowerGrowth = 0;
+  let growing = false;
+  let animationFrame = null;
+  let musicStarted = false;
+
+  // DOM elements
+  const identityPanel = document.getElementById('identityPanel');
+  const mainPanel = document.getElementById('mainPanel');
+  const identityStage = document.getElementById('identityStage');
+  const questionZone = document.getElementById('questionZone');
+  const finalSurpriseDiv = document.getElementById('finalSurprise');
+  const loveMessageDisplay = document.getElementById('loveMessageDisplay');
+  const resetBtn = document.getElementById('resetAdventureBtn');
+  const tulipCanvas = document.getElementById('tulipCanvas');
+  let ctx = tulipCanvas?.getContext('2d');
+
+  // ========== LOCAL MUSIC: "sunshine.mp3" ==========
+  let bgMusic = null;
+  
+  function initMusic() {
+    if (bgMusic || musicStarted) return;
+    try {
+      bgMusic = new Audio('sunshine.mp3');
+      bgMusic.loop = true;
+      bgMusic.volume = 0.4;
+      bgMusic.preload = 'auto';
+      // Check if file exists - if error, show console message but don't crash
+      bgMusic.addEventListener('error', (e) => {
+        console.warn("⚠️ Music file 'sunshine.mp3' not found. Please place it in the same folder as this HTML file.");
+      });
+      musicStarted = true;
+    } catch(e) {
+      console.log("Music init error:", e);
+    }
+  }
+  
+  function playMusicOnInteraction() {
+    if (!bgMusic) return;
+    if (bgMusic.paused) {
+      bgMusic.play().catch(e => console.log("Playback error:", e));
+    }
+  }
+  
+  function enableMusicOnFirstInteraction() {
+    const startMusic = () => {
+      playMusicOnInteraction();
+      document.removeEventListener('click', startMusic);
+      document.removeEventListener('touchstart', startMusic);
+      document.removeEventListener('keydown', startMusic);
+    };
+    document.addEventListener('click', startMusic);
+    document.addEventListener('touchstart', startMusic);
+    document.addEventListener('keydown', startMusic);
+  }
+
+  // ========== TULIP DRAWING ==========
+  function drawTulips(progress) {
+    if (!ctx) return;
+    const w = tulipCanvas.width, h = tulipCanvas.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#eef5da";
+    ctx.fillRect(0, h-40, w, 40);
+    ctx.fillStyle = "#c9e4a6";
+    for(let i=0;i<14;i++) ctx.fillRect(i*35, h-45+Math.sin(i)*3, 8, 12);
+    const t1x = w*0.3, t2x = w*0.7;
+    const maxHeight = 85;
+    const currentH1 = maxHeight * Math.min(1, progress * 1.2);
+    const currentH2 = maxHeight * Math.min(1, progress * 1.4);
+    drawTulip(t1x, h-35, currentH1, progress >= 0.7 ? 1 : progress/0.7);
+    drawTulip(t2x, h-38, currentH2, progress >= 0.8 ? 1 : progress/0.8);
+    if(progress >= 0.95){
+      ctx.font = "bold 20px 'Segoe UI Emoji'";
+      ctx.fillStyle = "#ffb7c5";
+      ctx.fillText("🌷", t1x-12, h-55-currentH1);
+      ctx.fillText("🌷", t2x+5, h-58-currentH2);
+    }
+  }
+  
+  function drawTulip(x, yGround, stemHeight, bloomOpen) {
+    ctx.beginPath();
+    ctx.moveTo(x, yGround);
+    ctx.lineTo(x, yGround - stemHeight);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#6b8c42";
+    ctx.stroke();
+    const bloomY = yGround - stemHeight - 8;
+    ctx.fillStyle = `rgba(255, 100, 130, ${0.6+bloomOpen*0.4})`;
+    ctx.beginPath();
+    ctx.ellipse(x, bloomY, 13*bloomOpen, 15*bloomOpen, 0, 0, Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = "#ff4d6d";
+    ctx.beginPath();
+    ctx.ellipse(x-3, bloomY-2, 5*bloomOpen, 7*bloomOpen, 0.3, 0, Math.PI*2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(x+3, bloomY-2, 5*bloomOpen, 7*bloomOpen, -0.3, 0, Math.PI*2);
+    ctx.fill();
+  }
+
+  function startFlowerGrowth() {
+    if (animationFrame) cancelAnimationFrame(animationFrame);
+    flowerGrowth = 0;
+    growing = true;
+    function step() {
+      if (!growing) return;
+      flowerGrowth += 0.025;
+      if (flowerGrowth >= 1) {
+        flowerGrowth = 1;
+        growing = false;
+        drawTulips(1);
+        const loveDiv = document.getElementById('loveAnimatedText');
+        loveDiv.innerHTML = '<span class="glow-text">🌷 I LOVE YOU, SUNSHINE 🌷</span>';
+        cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+        return;
+      }
+      drawTulips(flowerGrowth);
+      animationFrame = requestAnimationFrame(step);
+    }
+    step();
+  }
+
+  // ========== IDENTITY FLOW ==========
+  function renderIdentityStep() {
+    if (currentNameStep < NAME_STEPS.length) {
+      const step = NAME_STEPS[currentNameStep];
+      identityStage.innerHTML = `
+        <div class="input-group">
+          <div class="cute-emoji">💮</div>
+          <p style="font-size:1.3rem; margin:10px">what is your <strong>${step.field}</strong> name, my love?</p>
+          <input type="text" id="nameInput" class="cute-input" placeholder="${step.placeholder}" autocomplete="off">
+          <div><button id="submitNameBtn" class="btn">🌸 whisper it 🌸</button></div>
+          <div id="nameError" class="error-msg" style="display:none;"></div>
+        </div>
+      `;
+      const input = document.getElementById('nameInput');
+      const submitBtn = document.getElementById('submitNameBtn');
+      const errorDiv = document.getElementById('nameError');
+      submitBtn.onclick = () => {
+        playMusicOnInteraction(); // try to play music when they click
+        const val = input.value.trim();
+        if (val.toLowerCase() === step.correct.toLowerCase()) {
+          errorDiv.style.display = 'none';
+          const successDiv = document.createElement('div');
+          successDiv.className = 'tease-message';
+          successDiv.style.margin = '10px auto';
+          successDiv.innerHTML = `✨ ${step.successMsg} ✨`;
+          identityStage.appendChild(successDiv);
+          setTimeout(() => {
+            successDiv.remove();
+            currentNameStep++;
+            if (currentNameStep === NAME_STEPS.length) renderPasswordStep();
+            else renderIdentityStep();
+          }, 1400);
+        } else {
+          errorDiv.style.display = 'inline-block';
+          errorDiv.innerHTML = `🍃 hmm... that's not the ${step.field} name i adore! try again, sweetpea 🍃`;
+          input.classList.add('no-scare');
+          setTimeout(() => input.classList.remove('no-scare'), 400);
+        }
+      };
+      input.addEventListener('keypress', (e) => { if(e.key === 'Enter') submitBtn.click(); });
+    }
+  }
+
+  function renderPasswordStep() {
+    identityStage.innerHTML = `
+      <div class="input-group">
+        <div class="cute-emoji">🔐</div>
+        <p style="font-size:1.2rem;">${PASSWORD_HINT}</p>
+        <input type="password" id="passwordInput" class="cute-input" placeholder="DDMM" maxlength="4" autocomplete="off">
+        <div><button id="unlockFinalBtn" class="btn">💖 unlock our spicy garden 💖</button></div>
+        <div id="passError" class="error-msg" style="display:none;">❄️ not that day... try our special moment ❄️</div>
+      </div>
+    `;
+    const passInput = document.getElementById('passwordInput');
+    const unlockBtn = document.getElementById('unlockFinalBtn');
+    const passErrorSpan = document.getElementById('passError');
+    unlockBtn.onclick = () => {
+      playMusicOnInteraction();
+      if (passInput.value.trim() === ANNIVERSARY_PASS) {
+        identityPanel.classList.add('hidden-panel');
+        mainPanel.classList.remove('hidden-panel');
+        setLoveMessage();
+        startFlowerGrowth();
+        currentQuestionIndex = 0;
+        finalRevealed = false;
+        if (finalSurpriseDiv) finalSurpriseDiv.classList.add('hidden-panel');
+        if (questionZone) {
+          questionZone.classList.remove('hidden-panel');
+          renderCurrentQuestion();
+        }
+      } else {
+        passErrorSpan.style.display = 'inline-block';
+        const lockDiv = document.querySelector('.input-group');
+        if(lockDiv) lockDiv.classList.add('no-scare');
+        setTimeout(() => lockDiv?.classList.remove('no-scare'), 500);
+      }
+    };
+    passInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') unlockBtn.click(); });
+  }
+
+  function setLoveMessage() {
+    if(loveMessageDisplay) loveMessageDisplay.innerHTML = LOVE_MESSAGE;
+  }
+
+  function renderCurrentQuestion() {
+    if (!questionZone) return;
+    if (finalRevealed) return;
+    if (currentQuestionIndex >= QUESTIONS.length) {
+      showFinalSurprise();
+      return;
+    }
+    const q = QUESTIONS[currentQuestionIndex];
+    const html = `
+      <div class="question-card" id="activeQuestionCard">
+        <div class="question-text">${q.text}</div>
+        <div class="yesno-buttons">
+          <button class="btn yes-btn" data-answer="yes">💚 YES! 💚</button>
+          <button class="btn no-btn" data-answer="no">💔 No... 💔</button>
+        </div>
+        <div id="teaseMessageArea" class="tease-message" style="display: none;"></div>
+        <div><span class="cute-emoji">🐣💭</span></div>
+      </div>
+    `;
+    questionZone.innerHTML = html;
+    const yesBtn = document.querySelector('.yes-btn');
+    const noBtn = document.querySelector('.no-btn');
+    if (yesBtn) yesBtn.addEventListener('click', () => handleAnswer('yes'));
+    if (noBtn) noBtn.addEventListener('click', () => handleAnswer('no'));
+  }
+
+  function handleAnswer(answer) {
+    if (finalRevealed) return;
+    playMusicOnInteraction();
+    const currentQ = QUESTIONS[currentQuestionIndex];
+    const teaseArea = document.getElementById('teaseMessageArea');
+    const cardDiv = document.getElementById('activeQuestionCard');
+    if (answer === 'yes') {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < QUESTIONS.length) renderCurrentQuestion();
+      else showFinalSurprise();
+    } else {
+      if (!teaseArea || !cardDiv) return;
+      const randomMsg = currentQ.teaseMsgs[Math.floor(Math.random() * currentQ.teaseMsgs.length)];
+      teaseArea.innerHTML = `💢 ${randomMsg} 💢 👉👈`;
+      teaseArea.style.display = 'block';
+      cardDiv.classList.add('no-scare');
+      setTimeout(() => cardDiv.classList.remove('no-scare'), 400);
+      const noBtn2 = document.querySelector('.no-btn');
+      if (noBtn2) noBtn2.style.transform = 'translateX(5px)';
+      setTimeout(() => { if(noBtn2) noBtn2.style.transform = ''; }, 150);
+    }
+  }
+
+  function showFinalSurprise() {
+    if (finalRevealed) return;
+    finalRevealed = true;
+    if (questionZone) questionZone.classList.add('hidden-panel');
+    if (finalSurpriseDiv) finalSurpriseDiv.classList.remove('hidden-panel');
+    const gallerySpans = document.querySelectorAll('.cute-gallery span');
+    gallerySpans.forEach(span => {
+      span.addEventListener('click', (e) => {
+        const floatMsg = document.createElement('div');
+        floatMsg.innerText = '💕 spicy boop! 💕';
+        floatMsg.style.position = 'absolute';
+        floatMsg.style.background = '#ffb7c5';
+        floatMsg.style.padding = '2px 12px';
+        floatMsg.style.borderRadius = '30px';
+        floatMsg.style.fontSize = '0.8rem';
+        floatMsg.style.pointerEvents = 'none';
+        const rect = span.getBoundingClientRect();
+        const containerRect = document.querySelector('.game-container').getBoundingClientRect();
+        floatMsg.style.left = (rect.left - containerRect.left + 10) + 'px';
+        floatMsg.style.top = (rect.top - containerRect.top - 20) + 'px';
+        document.getElementById('finalSurprise')?.appendChild(floatMsg);
+        setTimeout(() => floatMsg.remove(), 700);
+        span.style.transform = 'scale(1.3)';
+        setTimeout(() => span.style.transform = '', 200);
+      });
+    });
+  }
+
+  function resetAdventure() {
+    if (!mainPanel.classList.contains('hidden-panel')) {
+      currentQuestionIndex = 0;
+      finalRevealed = false;
+      if (finalSurpriseDiv) finalSurpriseDiv.classList.add('hidden-panel');
+      if (questionZone) {
+        questionZone.classList.remove('hidden-panel');
+        renderCurrentQuestion();
+      }
+      startFlowerGrowth();
+      const loveTextDiv = document.getElementById('loveAnimatedText');
+      loveTextDiv.innerHTML = '🌷🌷🌷';
+    }
+  }
+
+  // INIT
+  initMusic();
+  enableMusicOnFirstInteraction();
+  renderIdentityStep();
+  if (resetBtn) resetBtn.addEventListener('click', resetAdventure);
+  window.addEventListener('resize', () => {
+    if (!growing && flowerGrowth >= 1) drawTulips(1);
+    else if (flowerGrowth>0) drawTulips(flowerGrowth);
+  });
+  setTimeout(() => { if(tulipCanvas) drawTulips(0); }, 50);
+  const styleShake = document.createElement('style');
+  styleShake.textContent = `.no-scare { animation: shakeNope 0.3s ease-in-out 0s 2; } @keyframes shakeNope { 0% { transform: translateX(0px); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } 100% { transform: translateX(0); } }`;
+  document.head.appendChild(styleShake);
+</script>
+</body>
+</html>
